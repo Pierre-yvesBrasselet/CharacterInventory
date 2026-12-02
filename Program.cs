@@ -17,6 +17,27 @@ class Program
 {
     static void Main(string[] args)
     {
-        
+        string[] itemNames = { "épée", "bouclier", "potions", "Baton" };
+        int[] itemQuantities = { 1, 1, 3, 8 };
+        int[] itemValue = { 70, 35, 15, 2 };
+        int totalQuantities = 0;
+        int totalValue = 0;
+        int expansiveItem = 0;
+        int numberOfItem = 0;
+        for (int i = 0; i < itemNames.Length; i++)
+        {
+            Console.WriteLine(i+1 + ". [ " + itemNames[i] + " ]  nombre : " + itemQuantities[i] + " / valeur : " + itemValue[i] + "$");
+            totalQuantities += itemQuantities[i];
+            int finalValue = itemQuantities[i] * itemValue[i];
+            totalValue += finalValue;
+            if (itemValue[i] > expansiveItem)
+            {
+                expansiveItem = itemValue[i];
+                numberOfItem = i;
+            }
+        }
+        Console.WriteLine("\nNombre total d'objet dans l'inventaire : " + totalQuantities + " objets");
+        Console.WriteLine("\nNombre total d'argent : " + totalValue + "$");
+        Console.WriteLine("\nVotre Objet le plus cher est : " + itemNames[numberOfItem] + "\nSa valeur est de : " + expansiveItem + "$");
     }
 }
